@@ -16,11 +16,12 @@ from tools import CLAUDE_TOOLS, FUNCS, SYSTEM, TOOL_FUNCTIONS, load_env
 
 load_env()
 try:  # on Streamlit Community Cloud the keys come from "Secrets" instead of a .env file
-    for _k in ("ANTHROPIC_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY", "NEXTSTEP_MODEL", "NEXTSTEP_GEMINI_MODEL"):
+    for _k in ("ANTHROPIC_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY", "NEXTSTEP_MODEL", "NEXTSTEP_GEMINI_MODEL", "NEXTSTEP_FEEDBACK_URL"):
         if _k in st.secrets:
             os.environ.setdefault(_k, str(st.secrets[_k]))
 except Exception:
     pass
+FEEDBACK_URL = os.environ.get("NEXTSTEP_FEEDBACK_URL", "")  # your Google Form link (optional)
 MAX_QUESTIONS = int(os.environ.get("NEXTSTEP_MAX_QUESTIONS", "25"))  # per chat; protects your API quota
 CLAUDE_MODEL = os.environ.get("NEXTSTEP_MODEL", "claude-sonnet-5-6")
 GEMINI_MODEL = os.environ.get("NEXTSTEP_GEMINI_MODEL", "gemini-3.5-flash-lite")
@@ -52,6 +53,8 @@ with st.sidebar:
     st.markdown("**Data used**\n- UGC Z-score cut-offs 2025/2026\n- UGC Student Handbook 2025/2026\n- Diplomas, NVQ, private & vocational paths")
     st.info("Please do not type your name, phone number or ID number.")
     st.warning("This is guidance, not a guarantee. Cut-offs change every year. Always confirm with the UGC, the university or the institute.")
+    if FEEDBACK_URL:
+        st.link_button("💬 Give feedback", FEEDBACK_URL, use_container_width=True)
     if st.button("🗑️ Start a new chat"):
         for k in ("ui", "claude_msgs", "gemini_chat", "gemini_client", "provider"):
             st.session_state.pop(k, None)
