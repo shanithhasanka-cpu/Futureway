@@ -59,6 +59,7 @@ details{background:#fff;border-radius:14px;margin:10px auto;max-width:760px;padd
 summary{cursor:pointer;font-weight:700;padding:12px 0;color:var(--ind)}details p{margin:0 0 14px;color:var(--mute)}
 footer{background:linear-gradient(135deg,#1a00aa,#3b1bd0);color:#e6e8ff;padding:44px 0 30px;text-align:center;font-size:.9rem}
 footer img{height:48px;background:#fff;padding:8px 14px;border-radius:14px;margin-bottom:14px}
+.fb{position:fixed;right:18px;bottom:18px;z-index:30;background:var(--pink);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:30px;box-shadow:0 8px 22px #ff4d8d66;transition:.2s}.fb:hover{transform:translateY(-3px);background:#e63a79}
 .rv{opacity:0;transform:translateY(24px);transition:.6s}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style></head><body>
@@ -119,6 +120,10 @@ footer img{height:48px;background:#fff;padding:8px 14px;border-radius:14px;margi
 
 <script>
 /* ===== SET YOUR AI AGENT LINK HERE (your Streamlit app address, without anything after .app) ===== */
+/* ===== PASTE YOUR GOOGLE FORM LINK HERE for the feedback button (leave "" to hide it) ===== */
+var FEEDBACK_URL = "https://forms.gle/RaE3siUHXz7VJ1Sj7";
+(function(){if(!FEEDBACK_URL)return;var a=document.createElement("a");a.className="fb";a.href=FEEDBACK_URL;a.target="_blank";a.rel="noopener";a.textContent="💬 Give feedback";document.body.appendChild(a);
+var f=document.querySelector("footer .w");var l=document.createElement("p");l.innerHTML='Found a mistake or have an idea? <a href="'+FEEDBACK_URL+'" target="_blank" rel="noopener" style="color:#ffd966;font-weight:700">Tell us here</a>';f.insertBefore(l,f.lastElementChild)})();
 var AGENT_URL = "https://nextstep-4ggkwkmmgckfudbjadbrya.streamlit.app";
 /* ================================================================================================ */
 (function(){if(!AGENT_URL||AGENT_URL.indexOf("YOUR-APP")>-1)return;
