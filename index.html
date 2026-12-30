@@ -102,11 +102,12 @@ footer img{height:48px;background:#fff;padding:8px 14px;border-radius:14px;margi
 <div><span class="soon">✨ Coming soon</span><h2>Your personal AI career guide</h2>
 <p class="sub">Soon you will be able to chat with FutureWay AI. Tell it your A/L stream, Z-score and district, and it will show the courses you can enter, using real UGC cut-off data.</p>
 <a class="btn" style="background:var(--ind);color:#fff;margin-left:0" href="#faq">Learn more</a></div>
-<div class="chat" id="chatbox"><!-- LATER: replace this demo with your AI agent:
+<div><div class="chat" id="chatbox"><!-- LATER: replace this demo with your AI agent:
 <iframe src="https://YOUR-APP.streamlit.app/?embed=true" title="FutureWay AI" style="width:100%;height:640px;border:0;border-radius:16px"></iframe> -->
 <div class="m u">I did Commerce, Z-score 1.65, from Kandy 😊</div>
 <div class="m a">Great! Here are courses you could have entered last year, plus other good options…</div>
 <div class="m a" style="opacity:.6">(Preview only. The real assistant is coming soon.)</div></div>
+<p id="wakenote" class="hid" style="text-align:center;color:#5b5f8a;font-size:.88rem;margin:10px 0 0">Seeing “Zzzz”? The AI sleeps when nobody has used it for a while. Press the blue button inside the box and wait about a minute.</p></div>
 </div></section>
 
 <section class="band" id="faq"><div class="w"><h2 class="rv">Questions students ask</h2><p class="sub rv">Quick answers.</p>
@@ -133,7 +134,7 @@ box.innerHTML='<iframe src="'+base+'/?embed=true" title="FutureWay AI career gui
 var soon=document.querySelector(".soon");soon.textContent="● Live now";soon.style.background="#00c2a8";soon.style.color="#fff";
 var sub=document.querySelector("#ai .sub");sub.textContent="Tell FutureWay AI your A/L stream, Z-score and district. It shows the courses you could enter using real UGC cut-off data, and other good paths too.";
 var b=document.querySelector("#ai .btn");b.textContent="Open full screen";b.href=base;b.target="_blank";b.rel="noopener";
-var nav=document.querySelector(".links .cta");nav.textContent="Ask AI";nav.href="#ai"})();
+document.getElementById("wakenote").classList.remove("hid");var nav=document.querySelector(".links .cta");nav.textContent="Ask AI";nav.href="#ai"})();
 document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){
 document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("on",x===b)});
 ["ol","al"].forEach(function(id){document.getElementById(id).classList.toggle("hid",id!==b.dataset.t)})}});
