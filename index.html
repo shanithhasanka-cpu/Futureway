@@ -62,14 +62,20 @@ footer img{height:48px;background:#fff;padding:8px 14px;border-radius:14px;margi
 .fb{position:fixed;right:18px;bottom:18px;z-index:30;background:var(--pink);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:30px;box-shadow:0 8px 22px #ff4d8d66;transition:.2s}.fb:hover{transform:translateY(-3px);background:#e63a79}
 .rv{opacity:0;transform:translateY(24px);transition:.6s}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.lg{display:inline-flex;gap:4px;margin-left:6px}.lg button{border:1px solid #c9ceff;background:#fff;color:var(--ind);font:inherit;font-size:.8rem;font-weight:700;padding:5px 9px;border-radius:14px;cursor:pointer}.lg .on{background:var(--ind);color:#fff}
+.fbox{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:flex-end;max-width:860px;margin:0 auto 22px}.fbox label{display:flex;flex-direction:column;font-weight:600;font-size:.88rem;color:var(--ind);flex:1;min-width:170px}
+.fbox select,.fbox input{font:inherit;padding:11px 12px;border:2px solid #d9dcff;border-radius:12px;margin-top:4px;background:#fff;color:var(--ink)}
+.fres{max-width:860px;margin:auto}.fres h3{color:var(--ind);margin:22px 0 8px}.row{display:grid;grid-template-columns:1.3fr 1.4fr auto;gap:10px;background:#fff;border-radius:12px;padding:10px 14px;margin:6px 0;box-shadow:0 2px 8px #1a00aa10;font-size:.92rem;align-items:center}
+.row span{color:var(--mute)}.row em{font-style:normal;font-weight:700;color:var(--teal);font-size:.85rem}@media(max-width:700px){.row{grid-template-columns:1fr}}
+.nt{color:var(--mute);font-size:.85rem}
 </style></head><body>
 <nav><div class="w"><a href="#top"><img src="logo.png" alt="FutureWay – Find your career"></a>
-<div class="links"><a href="#paths">Paths</a><a href="#quiz">Career quiz</a><a href="#ai">AI guide</a><a href="#faq">FAQ</a><a class="cta" href="#quiz">Start now</a></div></div></nav>
+<div class="links"><a href="#paths">Paths</a><a href="#finder" data-i="n_find">Z-score finder</a><a href="#courses" data-i="n_course">Courses</a><a href="#quiz">Career quiz</a><a href="#ai" data-i="n_ai">AI guide</a><a href="#faq">FAQ</a><a class="cta" href="#quiz">Start now</a><span class="lg"><button data-l="en" class="on">EN</button><button data-l="si">සිං</button><button data-l="ta">த</button></span></div></div></nav>
 
 <header class="hero" id="top"><div class="w">
 <span class="pill">🎓 For Sri Lankan students after O/L &amp; A/L</span>
 <h1>Find your career.<br><span>Build your future.</span></h1>
-<p>Explore A/L streams, university courses, diplomas, NVQ, private degrees and more. All in one place, in simple words.</p>
+<p data-i="h_sub">Explore A/L streams, university courses, diplomas, NVQ, private degrees and more. All in one place, in simple words.</p>
 <a class="btn b1" href="#quiz">Take the career quiz</a><a class="btn b2" href="#paths">Explore paths</a><a class="btn b2" href="#ai">Ask the AI guide</a>
 <div class="stats"><div class="stat"><b>5</b><small>A/L streams</small></div><div class="stat"><b>260+</b><small>university courses</small></div><div class="stat"><b>25</b><small>districts covered</small></div></div>
 </div></header>
@@ -94,6 +100,10 @@ footer img{height:48px;background:#fff;padding:8px 14px;border-radius:14px;margi
 <div class="card" style="--c:var(--ind)"><div class="ic">🚀</div><h3>Work or own business</h3><p>Internships, jobs, online skills and freelancing.</p><p>Build experience and study later.</p></div>
 </div></div></section>
 
+<section id="finder"><div class="w"><h2 data-i="f_title">Z-score cut-off finder</h2><p class="sub" data-i="f_sub">See which courses you could enter, using last year’s UGC cut-offs.</p>
+<div class="fbox"><label><span data-i="f_stream">A/L stream</span><select id="fs"></select></label><label><span data-i="f_dist">District</span><select id="fd"></select></label><label><span data-i="f_z">Your Z-score</span><input id="fz" type="number" step="0.0001" placeholder="e.g. 1.6543"></label><button class="btn" id="fb2" style="background:var(--ind);color:#fff;margin:0" data-i="f_go">Show courses</button></div><div id="fo" class="fres"></div></div></section>
+<section class="band" id="courses"><div class="w"><h2 data-i="c_title">Course explorer</h2><p class="sub">Search state-university courses, see the official A/L requirements, intake and cut-offs.</p>
+<div class="fbox"><label><span>Search</span><input id="cq" placeholder="e.g. medicine, law, Kelaniya"></label><label><span>Stream</span><select id="cs"></select></label></div><div id="cl"></div><p id="cm" class="nt" style="text-align:center"></p></div></section>
 <section class="band" id="quiz"><div class="w">
 <h2 class="rv">Which field suits you?</h2><p class="sub rv">Answer 6 quick questions. This is a fun guide, not an exam.</p>
 <div class="quiz rv" id="qz"></div></div></section>
@@ -117,8 +127,12 @@ footer img{height:48px;background:#fff;padding:8px 14px;border-radius:14px;margi
 <details><summary>What if I do not get a university place?</summary><p>You still have many good options: private degrees, diplomas and HND, NVQ courses, professional exams, study abroad, or re-sitting the A/L.</p></details>
 </div></section>
 
+<section id="about"><div class="w"><h2 data-i="a_title">About and privacy</h2><div class="grid">
+<div class="card" style="--c:var(--blue)"><h3>About FutureWay</h3><p>A free student project that helps Sri Lankan students explore options after O/L and A/L.</p><p><b>Data:</b> UGC minimum Z-scores 2025/2026 and the UGC Student Handbook 2025/2026. Other paths are general information.</p><p>This is guidance, not official advice. Please confirm with the UGC, the university or the institute.</p></div>
+<div class="card" style="--c:var(--pink)"><h3>Privacy</h3><p>This website has no accounts and does not ask for your name, phone number or ID.</p><p>The Z-score finder runs inside your browser. Your language choice is saved only on your device.</p><p>Questions typed into the AI guide are sent to an AI service to create answers, so please do not type personal details. The feedback form is anonymous.</p></div></div></div></section>
 <footer><div class="w"><img src="logo.png" alt="FutureWay"><p>Guidance only, not a guarantee. Z-score cut-offs change every year.<br>Please confirm details with the UGC or the institute.</p><p>© FutureWay · Made for Sri Lankan students</p></div></footer>
 
+<script src="data.js"></script><script src="lang.js"></script><script src="app.js"></script>
 <script>
 /* ===== SET YOUR AI AGENT LINK HERE (your Streamlit app address, without anything after .app) ===== */
 /* ===== PASTE YOUR GOOGLE FORM LINK HERE for the feedback button (leave "" to hide it) ===== */
